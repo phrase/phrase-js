@@ -37,11 +37,11 @@ export interface TranslationCreateParameters {
      */
     keyId?: string;
     /**
-     * Translation content
+     * Translation content. Send an empty string or `null` to create the translation with empty content. The Phrase CLI drops `null` values before sending, so use an empty string there.
      * @type {string}
      * @memberof TranslationCreateParameters
      */
-    content?: string;
+    content?: string | null;
     /**
      * Plural suffix. Can be one of: zero, one, two, few, many, other. Must be specified if the key associated to the translation is pluralized.
      * @type {string}
