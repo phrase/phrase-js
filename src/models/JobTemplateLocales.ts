@@ -17,10 +17,10 @@ import {
     JobTemplatePreviewFromJSON,
     JobTemplatePreviewFromJSONTyped,
     JobTemplatePreviewToJSON,
-    LocalePreview,
-    LocalePreviewFromJSON,
-    LocalePreviewFromJSONTyped,
-    LocalePreviewToJSON,
+    LocalePreviewGlobal,
+    LocalePreviewGlobalFromJSON,
+    LocalePreviewGlobalFromJSONTyped,
+    LocalePreviewGlobalToJSON,
     LocaleTeamPreview,
     LocaleTeamPreviewFromJSON,
     LocaleTeamPreviewFromJSONTyped,
@@ -51,10 +51,10 @@ export interface JobTemplateLocales {
     jobTemplate?: JobTemplatePreview;
     /**
      * 
-     * @type {LocalePreview}
+     * @type {LocalePreviewGlobal}
      * @memberof JobTemplateLocales
      */
-    locale?: LocalePreview;
+    locale?: LocalePreviewGlobal;
     /**
      * 
      * @type {Array<LocaleUserPreview>}
@@ -81,7 +81,7 @@ export function JobTemplateLocalesFromJSONTyped(json: any, ignoreDiscriminator: 
         
         'id': !exists(json, 'id') ? undefined : json['id'],
         'jobTemplate': !exists(json, 'job_template') ? undefined : JobTemplatePreviewFromJSON(json['job_template']),
-        'locale': !exists(json, 'locale') ? undefined : LocalePreviewFromJSON(json['locale']),
+        'locale': !exists(json, 'locale') ? undefined : LocalePreviewGlobalFromJSON(json['locale']),
         'users': !exists(json, 'users') ? undefined : ((json['users'] as Array<any>).map(LocaleUserPreviewFromJSON)),
         'teams': !exists(json, 'teams') ? undefined : ((json['teams'] as Array<any>).map(LocaleTeamPreviewFromJSON)),
     };
@@ -98,7 +98,7 @@ export function JobTemplateLocalesToJSON(value?: JobTemplateLocales | null): any
         
         'id': value.id,
         'job_template': JobTemplatePreviewToJSON(value.jobTemplate),
-        'locale': LocalePreviewToJSON(value.locale),
+        'locale': LocalePreviewGlobalToJSON(value.locale),
         'users': value.users === undefined ? undefined : ((value.users as Array<any>).map(LocaleUserPreviewToJSON)),
         'teams': value.teams === undefined ? undefined : ((value.teams as Array<any>).map(LocaleTeamPreviewToJSON)),
     };

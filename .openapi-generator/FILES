@@ -189,6 +189,7 @@ src/models/LocaleDownloadParams.ts
 src/models/LocaleDownloadResult.ts
 src/models/LocalePreview.ts
 src/models/LocalePreview1.ts
+src/models/LocalePreviewGlobal.ts
 src/models/LocaleReport.ts
 src/models/LocaleStatistics.ts
 src/models/LocaleTeamPreview.ts

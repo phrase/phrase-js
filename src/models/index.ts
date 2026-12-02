@@ -118,6 +118,7 @@ export * from './LocaleDownloadParams';
 export * from './LocaleDownloadResult';
 export * from './LocalePreview';
 export * from './LocalePreview1';
+export * from './LocalePreviewGlobal';
 export * from './LocaleReport';
 export * from './LocaleStatistics';
 export * from './LocaleTeamPreview';
