@@ -228,6 +228,12 @@ export interface ProjectUpdateParameters {
      * @memberof ProjectUpdateParameters
      */
     cldrVersion?: string;
+    /**
+     * Identifier of a Content group to connect to this project. Send an empty string to remove the content group. The group must be a user group within the account\'s organization; system groups are not allowed. Omitting this field leaves the content group unchanged. An unchanged value is not re-verified against Control Hub. 
+     * @type {string}
+     * @memberof ProjectUpdateParameters
+     */
+    contentGroupId?: string | null;
 }
 
 export function ProjectUpdateParametersFromJSON(json: any): ProjectUpdateParameters {
@@ -275,6 +281,7 @@ export function ProjectUpdateParametersFromJSONTyped(json: any, ignoreDiscrimina
         'smartSuggestUseMachineTranslation': !exists(json, 'smart_suggest_use_machine_translation') ? undefined : json['smart_suggest_use_machine_translation'],
         'translationKeysSortCollation': !exists(json, 'translation_keys_sort_collation') ? undefined : json['translation_keys_sort_collation'],
         'cldrVersion': !exists(json, 'cldr_version') ? undefined : json['cldr_version'],
+        'contentGroupId': !exists(json, 'content_group_id') ? undefined : json['content_group_id'],
     };
 }
 
@@ -322,6 +329,7 @@ export function ProjectUpdateParametersToJSON(value?: ProjectUpdateParameters | 
         'smart_suggest_use_machine_translation': value.smartSuggestUseMachineTranslation,
         'translation_keys_sort_collation': value.translationKeysSortCollation,
         'cldr_version': value.cldrVersion,
+        'content_group_id': value.contentGroupId,
     };
 }
 

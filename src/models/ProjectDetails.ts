@@ -251,6 +251,12 @@ export interface ProjectDetails {
      * @memberof ProjectDetails
      */
     note?: Note;
+    /**
+     * Identifier of the Content group connected to this project. Returns null when no content group is set. For branch projects, the value is inherited from the main project. 
+     * @type {string}
+     * @memberof ProjectDetails
+     */
+    contentGroupId?: string | null;
 }
 
 export function ProjectDetailsFromJSON(json: any): ProjectDetails {
@@ -298,6 +304,7 @@ export function ProjectDetailsFromJSONTyped(json: any, ignoreDiscriminator: bool
         'placeholderStyles': !exists(json, 'placeholder_styles') ? undefined : json['placeholder_styles'],
         'branch': !exists(json, 'branch') ? undefined : BranchFromJSON(json['branch']),
         'note': !exists(json, 'note') ? undefined : NoteFromJSON(json['note']),
+        'contentGroupId': !exists(json, 'content_group_id') ? undefined : json['content_group_id'],
     };
 }
 
@@ -345,6 +352,7 @@ export function ProjectDetailsToJSON(value?: ProjectDetails | null): any {
         'placeholder_styles': value.placeholderStyles,
         'branch': BranchToJSON(value.branch),
         'note': NoteToJSON(value.note),
+        'content_group_id': value.contentGroupId,
     };
 }
 

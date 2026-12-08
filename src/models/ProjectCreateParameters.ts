@@ -234,6 +234,12 @@ export interface ProjectCreateParameters {
      * @memberof ProjectCreateParameters
      */
     placeholderStyles?: Array<string>;
+    /**
+     * Identifier of a Content group to connect to this project. The group must be a user group within the account\'s organization; system groups are not allowed. Omit to create the project without a content group. 
+     * @type {string}
+     * @memberof ProjectCreateParameters
+     */
+    contentGroupId?: string | null;
 }
 
 export function ProjectCreateParametersFromJSON(json: any): ProjectCreateParameters {
@@ -282,6 +288,7 @@ export function ProjectCreateParametersFromJSONTyped(json: any, ignoreDiscrimina
         'defaultEncoding': !exists(json, 'default_encoding') ? undefined : json['default_encoding'],
         'cldrVersion': !exists(json, 'cldr_version') ? undefined : json['cldr_version'],
         'placeholderStyles': !exists(json, 'placeholder_styles') ? undefined : json['placeholder_styles'],
+        'contentGroupId': !exists(json, 'content_group_id') ? undefined : json['content_group_id'],
     };
 }
 
@@ -330,6 +337,7 @@ export function ProjectCreateParametersToJSON(value?: ProjectCreateParameters | 
         'default_encoding': value.defaultEncoding,
         'cldr_version': value.cldrVersion,
         'placeholder_styles': value.placeholderStyles,
+        'content_group_id': value.contentGroupId,
     };
 }
 
