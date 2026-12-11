@@ -38,6 +38,12 @@ export interface RepoSyncUpdateParameters {
      */
     ownerId?: string;
     /**
+     * New access token for the sync. Only accepted for syncs that connect via a personal or self-hosted access token. The new token must be able to access the same repository the sync is already configured for. Never returned in the response. 
+     * @type {string}
+     * @memberof RepoSyncUpdateParameters
+     */
+    accessToken?: string;
+    /**
      * Replaces the current set of automatic export triggers. Requires `manage_github_sync?` permission on the project and the automatic export feature to be enabled for the account. Accepted values: `schedule`, `branch_merged`, `job_completed`. 
      * @type {Array<string>}
      * @memberof RepoSyncUpdateParameters
@@ -63,6 +69,7 @@ export function RepoSyncUpdateParametersFromJSONTyped(json: any, ignoreDiscrimin
         
         'name': !exists(json, 'name') ? undefined : json['name'],
         'ownerId': !exists(json, 'owner_id') ? undefined : json['owner_id'],
+        'accessToken': !exists(json, 'access_token') ? undefined : json['access_token'],
         'exportTriggers': !exists(json, 'export_triggers') ? undefined : json['export_triggers'],
         'exportSchedule': !exists(json, 'export_schedule') ? undefined : RepoSyncUpdateParametersExportScheduleFromJSON(json['export_schedule']),
     };
@@ -79,6 +86,7 @@ export function RepoSyncUpdateParametersToJSON(value?: RepoSyncUpdateParameters 
         
         'name': value.name,
         'owner_id': value.ownerId,
+        'access_token': value.accessToken,
         'export_triggers': value.exportTriggers,
         'export_schedule': RepoSyncUpdateParametersExportScheduleToJSON(value.exportSchedule),
     };
