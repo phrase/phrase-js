@@ -25,7 +25,7 @@ export interface ScreenshotUpdateParameters {
      */
     branch?: string;
     /**
-     * Name of the screenshot
+     * Display name of the screenshot. Must be unique within the project (case-insensitive). Must not be empty. Omit to leave unchanged.
      * @type {string}
      * @memberof ScreenshotUpdateParameters
      */
@@ -37,7 +37,7 @@ export interface ScreenshotUpdateParameters {
      */
     description?: string | null;
     /**
-     * Screenshot file
+     * Ignored. The image file of an existing screenshot cannot be changed; delete the screenshot and create a new one instead.
      * @type {Blob}
      * @memberof ScreenshotUpdateParameters
      */

@@ -252,7 +252,7 @@ export class ScreenshotsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update an existing screenshot.
+     * Updates the name or description of an existing screenshot. Omitted fields stay unchanged. The image file and the screenshot markers cannot be changed through this endpoint; to replace the image, delete the screenshot and create a new one. The name must be unique within the project (case-insensitive). 
      * Update a screenshot
      */
     async screenshotUpdateRaw(requestParameters: ScreenshotUpdateRequest): Promise<runtime.ApiResponse<Screenshot>> {
@@ -297,7 +297,7 @@ export class ScreenshotsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update an existing screenshot.
+     * Updates the name or description of an existing screenshot. Omitted fields stay unchanged. The image file and the screenshot markers cannot be changed through this endpoint; to replace the image, delete the screenshot and create a new one. The name must be unique within the project (case-insensitive). 
      * Update a screenshot
      */
     async screenshotUpdate(requestParameters: ScreenshotUpdateRequest): Promise<Screenshot> {
