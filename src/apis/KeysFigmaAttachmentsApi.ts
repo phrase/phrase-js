@@ -97,7 +97,7 @@ export class KeysFigmaAttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Detach the Figma attachment from a key
+     * Detach the Figma attachment from a key.
      * Detach the Figma attachment from a key
      */
     async figmaAttachmentDetachFromKeyRaw(requestParameters: FigmaAttachmentDetachFromKeyRequest): Promise<runtime.ApiResponse<any>> {
@@ -143,7 +143,7 @@ export class KeysFigmaAttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Detach the Figma attachment from a key
+     * Detach the Figma attachment from a key.
      * Detach the Figma attachment from a key
      */
     async figmaAttachmentDetachFromKey(requestParameters: FigmaAttachmentDetachFromKeyRequest): Promise<any> {
