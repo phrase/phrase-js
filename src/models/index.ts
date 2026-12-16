@@ -48,6 +48,7 @@ export * from './DocumentDelete422ResponseErrorsInner';
 export * from './ErrorError';
 export * from './FigmaAttachment';
 export * from './FigmaAttachmentCreateParameters';
+export * from './FigmaAttachmentKeysCreateParameters';
 export * from './FigmaAttachmentUpdateParameters';
 export * from './Format';
 export * from './Glossary';

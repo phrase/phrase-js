@@ -13,13 +13,20 @@
 
 
 import * as runtime from '../runtime';
+import {
+    DocumentDelete422Response,
+    DocumentDelete422ResponseFromJSON,
+    DocumentDelete422ResponseToJSON,
+    FigmaAttachmentKeysCreateParameters,
+    FigmaAttachmentKeysCreateParametersFromJSON,
+    FigmaAttachmentKeysCreateParametersToJSON,
+} from '../models';
 
 export interface FigmaAttachmentAttachToKeyRequest {
     projectId: string;
     figmaAttachmentId: string;
-    id: string;
+    figmaAttachmentKeysCreateParameters: FigmaAttachmentKeysCreateParameters;
     xPhraseAppOTP?: string;
-    branch?: string;
 }
 
 export interface FigmaAttachmentDetachFromKeyRequest {
@@ -36,7 +43,7 @@ export interface FigmaAttachmentDetachFromKeyRequest {
 export class KeysFigmaAttachmentsApi extends runtime.BaseAPI {
 
     /**
-     * Attach the Figma attachment to a key
+     * Attach the Figma attachment to a key.
      * Attach the Figma attachment to a key
      */
     async figmaAttachmentAttachToKeyRaw(requestParameters: FigmaAttachmentAttachToKeyRequest): Promise<runtime.ApiResponse<any>> {
@@ -48,17 +55,15 @@ export class KeysFigmaAttachmentsApi extends runtime.BaseAPI {
             throw new runtime.RequiredError('figmaAttachmentId','Required parameter requestParameters.figmaAttachmentId was null or undefined when calling figmaAttachmentAttachToKey.');
         }
 
-        if (requestParameters.id === null || requestParameters.id === undefined) {
-            throw new runtime.RequiredError('id','Required parameter requestParameters.id was null or undefined when calling figmaAttachmentAttachToKey.');
+        if (requestParameters.figmaAttachmentKeysCreateParameters === null || requestParameters.figmaAttachmentKeysCreateParameters === undefined) {
+            throw new runtime.RequiredError('figmaAttachmentKeysCreateParameters','Required parameter requestParameters.figmaAttachmentKeysCreateParameters was null or undefined when calling figmaAttachmentAttachToKey.');
         }
 
         const queryParameters: any = {};
 
-        if (requestParameters.branch !== undefined) {
-            queryParameters['branch'] = requestParameters.branch;
-        }
-
         const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
 
         if (requestParameters.xPhraseAppOTP !== undefined && requestParameters.xPhraseAppOTP !== null) {
             headerParameters['X-PhraseApp-OTP'] = String(requestParameters.xPhraseAppOTP);
@@ -72,17 +77,18 @@ export class KeysFigmaAttachmentsApi extends runtime.BaseAPI {
         }
 
         const response = await this.request({
-            path: `/projects/{project_id}/figma_attachments/{figma_attachment_id}/keys`.replace(`{${"project_id"}}`, encodeURIComponent(String(requestParameters.projectId))).replace(`{${"figma_attachment_id"}}`, encodeURIComponent(String(requestParameters.figmaAttachmentId))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters.id))),
+            path: `/projects/{project_id}/figma_attachments/{figma_attachment_id}/keys`.replace(`{${"project_id"}}`, encodeURIComponent(String(requestParameters.projectId))).replace(`{${"figma_attachment_id"}}`, encodeURIComponent(String(requestParameters.figmaAttachmentId))),
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
+            body: FigmaAttachmentKeysCreateParametersToJSON(requestParameters.figmaAttachmentKeysCreateParameters),
         });
 
         return new runtime.TextApiResponse(response) as any;
     }
 
     /**
-     * Attach the Figma attachment to a key
+     * Attach the Figma attachment to a key.
      * Attach the Figma attachment to a key
      */
     async figmaAttachmentAttachToKey(requestParameters: FigmaAttachmentAttachToKeyRequest): Promise<any> {
