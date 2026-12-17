@@ -62,6 +62,12 @@ export interface TranslationKey {
      */
     useOrdinalRules?: boolean;
     /**
+     * Max. number of characters translations for this key can have.
+     * @type {number}
+     * @memberof TranslationKey
+     */
+    maxCharactersAllowed?: number;
+    /**
      * 
      * @type {Array<string>}
      * @memberof TranslationKey
@@ -109,6 +115,7 @@ export function TranslationKeyFromJSONTyped(json: any, ignoreDiscriminator: bool
         'nameHash': !exists(json, 'name_hash') ? undefined : json['name_hash'],
         'plural': !exists(json, 'plural') ? undefined : json['plural'],
         'useOrdinalRules': !exists(json, 'use_ordinal_rules') ? undefined : json['use_ordinal_rules'],
+        'maxCharactersAllowed': !exists(json, 'max_characters_allowed') ? undefined : json['max_characters_allowed'],
         'tags': !exists(json, 'tags') ? undefined : json['tags'],
         'dataType': !exists(json, 'data_type') ? undefined : json['data_type'],
         'createdAt': !exists(json, 'created_at') ? undefined : (new Date(json['created_at'])),
@@ -132,6 +139,7 @@ export function TranslationKeyToJSON(value?: TranslationKey | null): any {
         'name_hash': value.nameHash,
         'plural': value.plural,
         'use_ordinal_rules': value.useOrdinalRules,
+        'max_characters_allowed': value.maxCharactersAllowed,
         'tags': value.tags,
         'data_type': value.dataType,
         'created_at': value.createdAt === undefined ? undefined : (value.createdAt.toISOString()),

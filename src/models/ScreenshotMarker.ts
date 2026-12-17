@@ -40,7 +40,7 @@ export interface ScreenshotMarker {
      * @type {ScreenshotMarkerPresentation}
      * @memberof ScreenshotMarker
      */
-    presentation?: ScreenshotMarkerPresentation;
+    presentation?: ScreenshotMarkerPresentation | null;
     /**
      * Marker presentation style. The default value is `default`. 
      * @type {string}

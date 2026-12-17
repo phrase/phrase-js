@@ -38,6 +38,7 @@ export interface ScreenshotMarkerCreateRequest {
 export interface ScreenshotMarkerDeleteRequest {
     projectId: string;
     screenshotId: string;
+    id: string;
     xPhraseAppOTP?: string;
     branch?: string;
 }
@@ -53,6 +54,7 @@ export interface ScreenshotMarkerShowRequest {
 export interface ScreenshotMarkerUpdateRequest {
     projectId: string;
     screenshotId: string;
+    id: string;
     screenshotMarkerUpdateParameters: ScreenshotMarkerUpdateParameters;
     xPhraseAppOTP?: string;
 }
@@ -138,6 +140,10 @@ export class ScreenshotMarkersApi extends runtime.BaseAPI {
             throw new runtime.RequiredError('screenshotId','Required parameter requestParameters.screenshotId was null or undefined when calling screenshotMarkerDelete.');
         }
 
+        if (requestParameters.id === null || requestParameters.id === undefined) {
+            throw new runtime.RequiredError('id','Required parameter requestParameters.id was null or undefined when calling screenshotMarkerDelete.');
+        }
+
         const queryParameters: any = {};
 
         if (requestParameters.branch !== undefined) {
@@ -158,7 +164,7 @@ export class ScreenshotMarkersApi extends runtime.BaseAPI {
         }
 
         const response = await this.request({
-            path: `/projects/{project_id}/screenshots/{screenshot_id}/markers`.replace(`{${"project_id"}}`, encodeURIComponent(String(requestParameters.projectId))).replace(`{${"screenshot_id"}}`, encodeURIComponent(String(requestParameters.screenshotId))),
+            path: `/projects/{project_id}/screenshots/{screenshot_id}/markers/{id}`.replace(`{${"project_id"}}`, encodeURIComponent(String(requestParameters.projectId))).replace(`{${"screenshot_id"}}`, encodeURIComponent(String(requestParameters.screenshotId))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters.id))),
             method: 'DELETE',
             headers: headerParameters,
             query: queryParameters,
@@ -244,6 +250,10 @@ export class ScreenshotMarkersApi extends runtime.BaseAPI {
             throw new runtime.RequiredError('screenshotId','Required parameter requestParameters.screenshotId was null or undefined when calling screenshotMarkerUpdate.');
         }
 
+        if (requestParameters.id === null || requestParameters.id === undefined) {
+            throw new runtime.RequiredError('id','Required parameter requestParameters.id was null or undefined when calling screenshotMarkerUpdate.');
+        }
+
         if (requestParameters.screenshotMarkerUpdateParameters === null || requestParameters.screenshotMarkerUpdateParameters === undefined) {
             throw new runtime.RequiredError('screenshotMarkerUpdateParameters','Required parameter requestParameters.screenshotMarkerUpdateParameters was null or undefined when calling screenshotMarkerUpdate.');
         }
@@ -266,7 +276,7 @@ export class ScreenshotMarkersApi extends runtime.BaseAPI {
         }
 
         const response = await this.request({
-            path: `/projects/{project_id}/screenshots/{screenshot_id}/markers`.replace(`{${"project_id"}}`, encodeURIComponent(String(requestParameters.projectId))).replace(`{${"screenshot_id"}}`, encodeURIComponent(String(requestParameters.screenshotId))),
+            path: `/projects/{project_id}/screenshots/{screenshot_id}/markers/{id}`.replace(`{${"project_id"}}`, encodeURIComponent(String(requestParameters.projectId))).replace(`{${"screenshot_id"}}`, encodeURIComponent(String(requestParameters.screenshotId))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters.id))),
             method: 'PATCH',
             headers: headerParameters,
             query: queryParameters,

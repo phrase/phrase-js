@@ -66,6 +66,12 @@ export interface TranslationKeyDetails {
      */
     useOrdinalRules?: boolean;
     /**
+     * Max. number of characters translations for this key can have.
+     * @type {number}
+     * @memberof TranslationKeyDetails
+     */
+    maxCharactersAllowed?: number;
+    /**
      * 
      * @type {Array<string>}
      * @memberof TranslationKeyDetails
@@ -107,12 +113,6 @@ export interface TranslationKeyDetails {
      * @memberof TranslationKeyDetails
      */
     commentsCount?: number;
-    /**
-     * 
-     * @type {number}
-     * @memberof TranslationKeyDetails
-     */
-    maxCharactersAllowed?: number;
     /**
      * 
      * @type {string}
@@ -173,6 +173,7 @@ export function TranslationKeyDetailsFromJSONTyped(json: any, ignoreDiscriminato
         'nameHash': !exists(json, 'name_hash') ? undefined : json['name_hash'],
         'plural': !exists(json, 'plural') ? undefined : json['plural'],
         'useOrdinalRules': !exists(json, 'use_ordinal_rules') ? undefined : json['use_ordinal_rules'],
+        'maxCharactersAllowed': !exists(json, 'max_characters_allowed') ? undefined : json['max_characters_allowed'],
         'tags': !exists(json, 'tags') ? undefined : json['tags'],
         'dataType': !exists(json, 'data_type') ? undefined : json['data_type'],
         'createdAt': !exists(json, 'created_at') ? undefined : (new Date(json['created_at'])),
@@ -180,7 +181,6 @@ export function TranslationKeyDetailsFromJSONTyped(json: any, ignoreDiscriminato
         'linkedKey': !exists(json, 'linked_key') ? undefined : TranslationKeyLinkedKeyFromJSON(json['linked_key']),
         'namePlural': !exists(json, 'name_plural') ? undefined : json['name_plural'],
         'commentsCount': !exists(json, 'comments_count') ? undefined : json['comments_count'],
-        'maxCharactersAllowed': !exists(json, 'max_characters_allowed') ? undefined : json['max_characters_allowed'],
         'screenshotUrl': !exists(json, 'screenshot_url') ? undefined : json['screenshot_url'],
         'unformatted': !exists(json, 'unformatted') ? undefined : json['unformatted'],
         'xmlSpacePreserve': !exists(json, 'xml_space_preserve') ? undefined : json['xml_space_preserve'],
@@ -206,6 +206,7 @@ export function TranslationKeyDetailsToJSON(value?: TranslationKeyDetails | null
         'name_hash': value.nameHash,
         'plural': value.plural,
         'use_ordinal_rules': value.useOrdinalRules,
+        'max_characters_allowed': value.maxCharactersAllowed,
         'tags': value.tags,
         'data_type': value.dataType,
         'created_at': value.createdAt === undefined ? undefined : (value.createdAt.toISOString()),
@@ -213,7 +214,6 @@ export function TranslationKeyDetailsToJSON(value?: TranslationKeyDetails | null
         'linked_key': TranslationKeyLinkedKeyToJSON(value.linkedKey),
         'name_plural': value.namePlural,
         'comments_count': value.commentsCount,
-        'max_characters_allowed': value.maxCharactersAllowed,
         'screenshot_url': value.screenshotUrl,
         'unformatted': value.unformatted,
         'xml_space_preserve': value.xmlSpacePreserve,

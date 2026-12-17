@@ -457,9 +457,9 @@ Class | Method | HTTP request | Description
 *ReportsApi* | **reportLocalesList** | **GET** /projects/{project_id}/report/locales | List Locale Reports (word count, character count, translation statistics)
 *ReportsApi* | **reportShow** | **GET** /projects/{project_id}/report | Get Project Report
 *ScreenshotMarkersApi* | **screenshotMarkerCreate** | **POST** /projects/{project_id}/screenshots/{screenshot_id}/markers | Create a screenshot marker
-*ScreenshotMarkersApi* | **screenshotMarkerDelete** | **DELETE** /projects/{project_id}/screenshots/{screenshot_id}/markers | Delete a screenshot marker
+*ScreenshotMarkersApi* | **screenshotMarkerDelete** | **DELETE** /projects/{project_id}/screenshots/{screenshot_id}/markers/{id} | Delete a screenshot marker
 *ScreenshotMarkersApi* | **screenshotMarkerShow** | **GET** /projects/{project_id}/screenshots/{screenshot_id}/markers/{id} | Get a single screenshot marker
-*ScreenshotMarkersApi* | **screenshotMarkerUpdate** | **PATCH** /projects/{project_id}/screenshots/{screenshot_id}/markers | Update a screenshot marker
+*ScreenshotMarkersApi* | **screenshotMarkerUpdate** | **PATCH** /projects/{project_id}/screenshots/{screenshot_id}/markers/{id} | Update a screenshot marker
 *ScreenshotMarkersApi* | **screenshotMarkersList** | **GET** /projects/{project_id}/screenshots/{id}/markers | List screenshot markers
 *ScreenshotsApi* | **screenshotCreate** | **POST** /projects/{project_id}/screenshots | Create a screenshot
 *ScreenshotsApi* | **screenshotDelete** | **DELETE** /projects/{project_id}/screenshots/{id} | Delete a screenshot
