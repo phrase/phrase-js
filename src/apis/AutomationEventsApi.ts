@@ -192,7 +192,7 @@ export class AutomationEventsApi extends runtime.BaseAPI {
         }
 
         const response = await this.request({
-            path: `/accounts/{account_id}/automations/{automation_id}/events`.replace(`{${"account_id"}}`, encodeURIComponent(String(requestParameters.accountId))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters.id))),
+            path: `/accounts/{account_id}/automations/{id}/events`.replace(`{${"account_id"}}`, encodeURIComponent(String(requestParameters.accountId))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters.id))),
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,

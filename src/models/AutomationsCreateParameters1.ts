@@ -23,19 +23,19 @@ export interface AutomationsCreateParameters1 {
      * @type {string}
      * @memberof AutomationsCreateParameters1
      */
-    name: string;
+    name?: string;
     /**
      * 
      * @type {string}
      * @memberof AutomationsCreateParameters1
      */
-    trigger: AutomationsCreateParameters1TriggerEnum;
+    trigger?: AutomationsCreateParameters1TriggerEnum;
     /**
      * List of project IDs to associate with the automation. Providing more than one project ID requires the `advanced_job_automation` plan feature; accounts without this feature receive a 422 response with error field `project_ids`. 
      * @type {Array<string>}
      * @memberof AutomationsCreateParameters1
      */
-    projectIds: Array<string>;
+    projectIds?: Array<string>;
     /**
      * id of job template that the automation uses to create jobs from
      * @type {string}
@@ -47,7 +47,7 @@ export interface AutomationsCreateParameters1 {
      * @type {Array<string>}
      * @memberof AutomationsCreateParameters1
      */
-    statusFilters: Array<AutomationsCreateParameters1StatusFiltersEnum>;
+    statusFilters?: Array<AutomationsCreateParameters1StatusFiltersEnum>;
     /**
      * used to filter which keys are added to jobs
      * @type {Array<string>}
@@ -60,6 +60,12 @@ export interface AutomationsCreateParameters1 {
      * @memberof AutomationsCreateParameters1
      */
     cronSchedule?: string;
+    /**
+     * Only for `schedule` automations. A scheduled run that would add fewer keys than this to a job is skipped; its event has `skip_reason: below_minimum_key_count`. Between 1 and 500000. Defaults to 1. 
+     * @type {number}
+     * @memberof AutomationsCreateParameters1
+     */
+    minimumKeyCount?: number;
     /**
      * along with cron_schedule, specifies when the scheduled automation is supposed to run
      * @type {string}
@@ -96,13 +102,14 @@ export function AutomationsCreateParameters1FromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
-        'name': json['name'],
-        'trigger': json['trigger'],
-        'projectIds': json['project_ids'],
+        'name': !exists(json, 'name') ? undefined : json['name'],
+        'trigger': !exists(json, 'trigger') ? undefined : json['trigger'],
+        'projectIds': !exists(json, 'project_ids') ? undefined : json['project_ids'],
         'jobTemplateId': !exists(json, 'job_template_id') ? undefined : json['job_template_id'],
-        'statusFilters': json['status_filters'],
+        'statusFilters': !exists(json, 'status_filters') ? undefined : json['status_filters'],
         'tags': !exists(json, 'tags') ? undefined : json['tags'],
         'cronSchedule': !exists(json, 'cron_schedule') ? undefined : json['cron_schedule'],
+        'minimumKeyCount': !exists(json, 'minimum_key_count') ? undefined : json['minimum_key_count'],
         'timeZone': !exists(json, 'time_zone') ? undefined : json['time_zone'],
         'jobOwnerId': !exists(json, 'job_owner_id') ? undefined : json['job_owner_id'],
         'includeOnlyUpdatedLocales': !exists(json, 'include_only_updated_locales') ? undefined : json['include_only_updated_locales'],
@@ -126,6 +133,7 @@ export function AutomationsCreateParameters1ToJSON(value?: AutomationsCreatePara
         'status_filters': value.statusFilters,
         'tags': value.tags,
         'cron_schedule': value.cronSchedule,
+        'minimum_key_count': value.minimumKeyCount,
         'time_zone': value.timeZone,
         'job_owner_id': value.jobOwnerId,
         'include_only_updated_locales': value.includeOnlyUpdatedLocales,
@@ -139,7 +147,8 @@ export function AutomationsCreateParameters1ToJSON(value?: AutomationsCreatePara
 */
 export enum AutomationsCreateParameters1TriggerEnum {
     Schedule = 'schedule',
-    Upload = 'upload'
+    Upload = 'upload',
+    UploadBatch = 'upload_batch'
 }
 /**
 * @export

@@ -79,6 +79,12 @@ export interface AutomationEvent {
      * @memberof AutomationEvent
      */
     details?: string | null;
+    /**
+     * Why a successful run created no job on purpose; null otherwise.
+     * @type {string}
+     * @memberof AutomationEvent
+     */
+    skipReason?: AutomationEventSkipReasonEnum;
 }
 
 export function AutomationEventFromJSON(json: any): AutomationEvent {
@@ -100,6 +106,7 @@ export function AutomationEventFromJSONTyped(json: any, ignoreDiscriminator: boo
         'jobIds': !exists(json, 'job_ids') ? undefined : json['job_ids'],
         'project': !exists(json, 'project') ? undefined : AutomationEventProjectFromJSON(json['project']),
         'details': !exists(json, 'details') ? undefined : json['details'],
+        'skipReason': !exists(json, 'skip_reason') ? undefined : json['skip_reason'],
     };
 }
 
@@ -121,6 +128,7 @@ export function AutomationEventToJSON(value?: AutomationEvent | null): any {
         'job_ids': value.jobIds,
         'project': AutomationEventProjectToJSON(value.project),
         'details': value.details,
+        'skip_reason': value.skipReason,
     };
 }
 
@@ -142,6 +150,13 @@ export enum AutomationEventTriggeredByEnum {
     Schedule = 'schedule',
     Upload = 'upload',
     UploadBatch = 'upload_batch'
+}
+/**
+* @export
+* @enum {string}
+*/
+export enum AutomationEventSkipReasonEnum {
+    BelowMinimumKeyCount = 'below_minimum_key_count'
 }
 
 

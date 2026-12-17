@@ -12,13 +12,6 @@
  */
 
 import { exists, mapValues } from '../runtime';
-import {
-    Account,
-    AccountFromJSON,
-    AccountFromJSONTyped,
-    AccountToJSON,
-} from './';
-
 /**
  * 
  * @export
@@ -110,11 +103,11 @@ export interface Automation {
      */
     timeZone?: string;
     /**
-     * 
-     * @type {Account}
+     * Minimum number of keys a scheduled run needs to create a job. Only set for `schedule` automations.
+     * @type {number}
      * @memberof Automation
      */
-    account?: Account;
+    minimumKeyCount?: number | null;
     /**
      * 
      * @type {Date}
@@ -153,7 +146,7 @@ export function AutomationFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'tags': !exists(json, 'tags') ? undefined : json['tags'],
         'cronSchedule': !exists(json, 'cron_schedule') ? undefined : json['cron_schedule'],
         'timeZone': !exists(json, 'time_zone') ? undefined : json['time_zone'],
-        'account': !exists(json, 'account') ? undefined : AccountFromJSON(json['account']),
+        'minimumKeyCount': !exists(json, 'minimum_key_count') ? undefined : json['minimum_key_count'],
         'createdAt': !exists(json, 'created_at') ? undefined : (new Date(json['created_at'])),
         'updatedAt': !exists(json, 'updated_at') ? undefined : (new Date(json['updated_at'])),
     };
@@ -182,7 +175,7 @@ export function AutomationToJSON(value?: Automation | null): any {
         'tags': value.tags,
         'cron_schedule': value.cronSchedule,
         'time_zone': value.timeZone,
-        'account': AccountToJSON(value.account),
+        'minimum_key_count': value.minimumKeyCount,
         'created_at': value.createdAt === undefined ? undefined : (value.createdAt.toISOString()),
         'updated_at': value.updatedAt === undefined ? undefined : (value.updatedAt.toISOString()),
     };
@@ -203,7 +196,8 @@ export enum AutomationStatusEnum {
 */
 export enum AutomationTriggerEnum {
     Schedule = 'schedule',
-    Upload = 'upload'
+    Upload = 'upload',
+    UploadBatch = 'upload_batch'
 }
 /**
 * @export

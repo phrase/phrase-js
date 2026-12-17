@@ -61,6 +61,12 @@ export interface AutomationsCreateParameters {
      */
     cronSchedule?: string;
     /**
+     * Only for `schedule` automations. A scheduled run that would add fewer keys than this to a job is skipped; its event has `skip_reason: below_minimum_key_count`. Between 1 and 500000. Defaults to 1. 
+     * @type {number}
+     * @memberof AutomationsCreateParameters
+     */
+    minimumKeyCount?: number;
+    /**
      * along with cron_schedule, specifies when the scheduled automation is supposed to run
      * @type {string}
      * @memberof AutomationsCreateParameters
@@ -103,6 +109,7 @@ export function AutomationsCreateParametersFromJSONTyped(json: any, ignoreDiscri
         'statusFilters': json['status_filters'],
         'tags': !exists(json, 'tags') ? undefined : json['tags'],
         'cronSchedule': !exists(json, 'cron_schedule') ? undefined : json['cron_schedule'],
+        'minimumKeyCount': !exists(json, 'minimum_key_count') ? undefined : json['minimum_key_count'],
         'timeZone': !exists(json, 'time_zone') ? undefined : json['time_zone'],
         'jobOwnerId': !exists(json, 'job_owner_id') ? undefined : json['job_owner_id'],
         'includeOnlyUpdatedLocales': !exists(json, 'include_only_updated_locales') ? undefined : json['include_only_updated_locales'],
@@ -126,6 +133,7 @@ export function AutomationsCreateParametersToJSON(value?: AutomationsCreateParam
         'status_filters': value.statusFilters,
         'tags': value.tags,
         'cron_schedule': value.cronSchedule,
+        'minimum_key_count': value.minimumKeyCount,
         'time_zone': value.timeZone,
         'job_owner_id': value.jobOwnerId,
         'include_only_updated_locales': value.includeOnlyUpdatedLocales,
@@ -139,7 +147,8 @@ export function AutomationsCreateParametersToJSON(value?: AutomationsCreateParam
 */
 export enum AutomationsCreateParametersTriggerEnum {
     Schedule = 'schedule',
-    Upload = 'upload'
+    Upload = 'upload',
+    UploadBatch = 'upload_batch'
 }
 /**
 * @export
