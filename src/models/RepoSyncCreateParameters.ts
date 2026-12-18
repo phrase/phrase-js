@@ -74,11 +74,17 @@ export interface RepoSyncCreateParameters {
      */
     autoImport?: boolean;
     /**
-     * Personal access token for the git provider. Required when `connection_type` is `token` or `self_hosted`; not used for `github_app`. Accepted only when the request is authenticated via an `Authorization: Bearer` header or HTTP Basic credentials. When the request is authenticated via the `access_token` query or body parameter, this field is not accepted and the request returns `422`. 
+     * Personal access token for the git provider. Required when `connection_type` is `token` or `self_hosted`; not used for `github_app`. Accepted only when the request is authenticated via an `Authorization: Bearer` header or HTTP Basic credentials. When the request is authenticated via the `access_token` query or body parameter, this field is not accepted and the request returns `422`. This parameter is deprecated. Please use `git_access_token` instead. 
      * @type {string}
      * @memberof RepoSyncCreateParameters
      */
     accessToken?: string;
+    /**
+     * Git access token for the repository. Always used as the git credential, regardless of how the request is authenticated. When both `access_token` and `git_access_token` are supplied, `git_access_token` takes precedence. 
+     * @type {string}
+     * @memberof RepoSyncCreateParameters
+     */
+    gitAccessToken?: string;
     /**
      * Custom API endpoint URL for self-hosted Git instances. Required when `connection_type` is `self_hosted`.
      * @type {string}
@@ -124,6 +130,7 @@ export function RepoSyncCreateParametersFromJSONTyped(json: any, ignoreDiscrimin
         'prBranch': !exists(json, 'pr_branch') ? undefined : json['pr_branch'],
         'autoImport': !exists(json, 'auto_import') ? undefined : json['auto_import'],
         'accessToken': !exists(json, 'access_token') ? undefined : json['access_token'],
+        'gitAccessToken': !exists(json, 'git_access_token') ? undefined : json['git_access_token'],
         'customApiEndpoint': !exists(json, 'custom_api_endpoint') ? undefined : json['custom_api_endpoint'],
         'ownerId': !exists(json, 'owner_id') ? undefined : json['owner_id'],
         'exportTriggers': !exists(json, 'export_triggers') ? undefined : json['export_triggers'],
@@ -149,6 +156,7 @@ export function RepoSyncCreateParametersToJSON(value?: RepoSyncCreateParameters 
         'pr_branch': value.prBranch,
         'auto_import': value.autoImport,
         'access_token': value.accessToken,
+        'git_access_token': value.gitAccessToken,
         'custom_api_endpoint': value.customApiEndpoint,
         'owner_id': value.ownerId,
         'export_triggers': value.exportTriggers,

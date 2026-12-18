@@ -38,11 +38,17 @@ export interface RepoSyncUpdateParameters {
      */
     ownerId?: string;
     /**
-     * Replaces the stored git provider access token. Only accepted for syncs that connect via a personal or self-hosted access token; returns `422` for syncs using other authentication methods. The new token must be able to access the same repository the sync is already configured for. When the request is authenticated via the `access_token` query or body parameter, this field is not applied and the stored token remains unchanged. Never returned in the response. 
+     * Replaces the stored git provider access token. Only accepted for syncs that connect via a personal or self-hosted access token; returns `422` for syncs using other authentication methods. The new token must be able to access the same repository the sync is already configured for. When the request is authenticated via the `access_token` query or body parameter, this field is not applied and the stored token remains unchanged. Never returned in the response. This parameter is deprecated. Please use `git_access_token` instead. 
      * @type {string}
      * @memberof RepoSyncUpdateParameters
      */
     accessToken?: string;
+    /**
+     * Git access token for the repository. Always used as the git credential, regardless of how the request is authenticated. When both `access_token` and `git_access_token` are supplied, `git_access_token` takes precedence. Submitting a blank value returns a 422 error. Never returned in the response. 
+     * @type {string}
+     * @memberof RepoSyncUpdateParameters
+     */
+    gitAccessToken?: string;
     /**
      * Replaces the current set of automatic export triggers. Requires `manage_github_sync?` permission on the project and the automatic export feature to be enabled for the account. Accepted values: `schedule`, `branch_merged`, `job_completed`. 
      * @type {Array<string>}
@@ -70,6 +76,7 @@ export function RepoSyncUpdateParametersFromJSONTyped(json: any, ignoreDiscrimin
         'name': !exists(json, 'name') ? undefined : json['name'],
         'ownerId': !exists(json, 'owner_id') ? undefined : json['owner_id'],
         'accessToken': !exists(json, 'access_token') ? undefined : json['access_token'],
+        'gitAccessToken': !exists(json, 'git_access_token') ? undefined : json['git_access_token'],
         'exportTriggers': !exists(json, 'export_triggers') ? undefined : json['export_triggers'],
         'exportSchedule': !exists(json, 'export_schedule') ? undefined : RepoSyncUpdateParametersExportScheduleFromJSON(json['export_schedule']),
     };
@@ -87,6 +94,7 @@ export function RepoSyncUpdateParametersToJSON(value?: RepoSyncUpdateParameters 
         'name': value.name,
         'owner_id': value.ownerId,
         'access_token': value.accessToken,
+        'git_access_token': value.gitAccessToken,
         'export_triggers': value.exportTriggers,
         'export_schedule': RepoSyncUpdateParametersExportScheduleToJSON(value.exportSchedule),
     };
