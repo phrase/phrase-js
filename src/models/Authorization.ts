@@ -23,7 +23,7 @@ export interface Authorization {
      * @type {string}
      * @memberof Authorization
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -78,7 +78,7 @@ export function AuthorizationFromJSONTyped(json: any, ignoreDiscriminator: boole
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'note': !exists(json, 'note') ? undefined : json['note'],
         'tokenLastEight': !exists(json, 'token_last_eight') ? undefined : json['token_last_eight'],
         'hashedToken': !exists(json, 'hashed_token') ? undefined : json['hashed_token'],

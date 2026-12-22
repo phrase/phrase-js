@@ -34,7 +34,7 @@ export interface ScreenshotMarker {
      * @type {string}
      * @memberof ScreenshotMarker
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {ScreenshotMarkerPresentation}
@@ -77,7 +77,7 @@ export function ScreenshotMarkerFromJSONTyped(json: any, ignoreDiscriminator: bo
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'presentation': !exists(json, 'presentation') ? undefined : ScreenshotMarkerPresentationFromJSON(json['presentation']),
         'presentationType': !exists(json, 'presentation_type') ? undefined : json['presentation_type'],
         'createdAt': !exists(json, 'created_at') ? undefined : (new Date(json['created_at'])),

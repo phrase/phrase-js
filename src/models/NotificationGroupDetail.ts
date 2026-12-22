@@ -30,7 +30,7 @@ export interface NotificationGroupDetail {
      * @type {string}
      * @memberof NotificationGroupDetail
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -73,7 +73,7 @@ export function NotificationGroupDetailFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'eventName': !exists(json, 'event_name') ? undefined : json['event_name'],
         'createdAt': !exists(json, 'created_at') ? undefined : (new Date(json['created_at'])),
         'updatedAt': !exists(json, 'updated_at') ? undefined : (new Date(json['updated_at'])),

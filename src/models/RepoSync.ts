@@ -38,7 +38,7 @@ export interface RepoSync {
      * @type {string}
      * @memberof RepoSync
      */
-    id?: string;
+    id: string;
     /**
      * Optional custom display name for this repo sync. When null or blank, the sync is displayed using the associated project name. 
      * @type {string}
@@ -129,7 +129,7 @@ export function RepoSyncFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'project': !exists(json, 'project') ? undefined : ProjectShortFromJSON(json['project']),
         'provider': !exists(json, 'provider') ? undefined : json['provider'],

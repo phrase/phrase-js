@@ -38,7 +38,7 @@ export interface Member {
      * @type {string}
      * @memberof Member
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -111,7 +111,7 @@ export function MemberFromJSONTyped(json: any, ignoreDiscriminator: boolean): Me
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'email': !exists(json, 'email') ? undefined : json['email'],
         'username': !exists(json, 'username') ? undefined : json['username'],
         'createdAt': !exists(json, 'created_at') ? undefined : (new Date(json['created_at'])),

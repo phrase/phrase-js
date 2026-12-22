@@ -30,7 +30,7 @@ export interface AccountDetails {
      * @type {string}
      * @memberof AccountDetails
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -91,7 +91,7 @@ export function AccountDetailsFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'slug': !exists(json, 'slug') ? undefined : json['slug'],
         'company': !exists(json, 'company') ? undefined : json['company'],

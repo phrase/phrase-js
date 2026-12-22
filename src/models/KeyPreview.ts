@@ -23,7 +23,7 @@ export interface KeyPreview {
      * @type {string}
      * @memberof KeyPreview
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -54,7 +54,7 @@ export function KeyPreviewFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'plural': !exists(json, 'plural') ? undefined : json['plural'],
         'useOrdinalRules': !exists(json, 'use_ordinal_rules') ? undefined : json['use_ordinal_rules'],

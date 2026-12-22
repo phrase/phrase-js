@@ -23,7 +23,7 @@ export interface Automation {
      * @type {string}
      * @memberof Automation
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -132,7 +132,7 @@ export function AutomationFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'status': !exists(json, 'status') ? undefined : json['status'],
         'trigger': !exists(json, 'trigger') ? undefined : json['trigger'],

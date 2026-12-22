@@ -23,7 +23,7 @@ export interface JobTemplatePreview {
      * @type {string}
      * @memberof JobTemplatePreview
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -42,7 +42,7 @@ export function JobTemplatePreviewFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
     };
 }

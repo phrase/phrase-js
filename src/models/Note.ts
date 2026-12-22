@@ -23,7 +23,7 @@ export interface Note {
      * @type {string}
      * @memberof Note
      */
-    id?: string;
+    id: string;
     /**
      * Markdown-formatted content of the note (max 65,535 characters).
      * @type {string}
@@ -54,7 +54,7 @@ export function NoteFromJSONTyped(json: any, ignoreDiscriminator: boolean): Note
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'body': !exists(json, 'body') ? undefined : json['body'],
         'createdAt': !exists(json, 'created_at') ? undefined : (new Date(json['created_at'])),
         'updatedAt': !exists(json, 'updated_at') ? undefined : (new Date(json['updated_at'])),

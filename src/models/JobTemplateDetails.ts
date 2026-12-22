@@ -42,7 +42,7 @@ export interface JobTemplateDetails {
      * @type {string}
      * @memberof JobTemplateDetails
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -121,7 +121,7 @@ export function JobTemplateDetailsFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'briefing': !exists(json, 'briefing') ? undefined : json['briefing'],
         'project': !exists(json, 'project') ? undefined : ProjectShortFromJSON(json['project']),

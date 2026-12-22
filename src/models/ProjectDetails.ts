@@ -46,7 +46,7 @@ export interface ProjectDetails {
      * @type {string}
      * @memberof ProjectDetails
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -269,7 +269,7 @@ export function ProjectDetailsFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'slug': !exists(json, 'slug') ? undefined : json['slug'],
         'mainFormat': !exists(json, 'main_format') ? undefined : json['main_format'],

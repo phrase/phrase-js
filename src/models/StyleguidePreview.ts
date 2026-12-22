@@ -23,7 +23,7 @@ export interface StyleguidePreview {
      * @type {string}
      * @memberof StyleguidePreview
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -42,7 +42,7 @@ export function StyleguidePreviewFromJSONTyped(json: any, ignoreDiscriminator: b
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'title': !exists(json, 'title') ? undefined : json['title'],
     };
 }

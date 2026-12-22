@@ -23,7 +23,7 @@ export interface Styleguide {
      * @type {string}
      * @memberof Styleguide
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -54,7 +54,7 @@ export function StyleguideFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'title': !exists(json, 'title') ? undefined : json['title'],
         'createdAt': !exists(json, 'created_at') ? undefined : (new Date(json['created_at'])),
         'updatedAt': !exists(json, 'updated_at') ? undefined : (new Date(json['updated_at'])),

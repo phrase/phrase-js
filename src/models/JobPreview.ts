@@ -23,7 +23,7 @@ export interface JobPreview {
      * @type {string}
      * @memberof JobPreview
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -48,7 +48,7 @@ export function JobPreviewFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'state': !exists(json, 'state') ? undefined : json['state'],
     };

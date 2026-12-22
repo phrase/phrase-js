@@ -30,7 +30,7 @@ export interface CheckIssue {
      * @type {string}
      * @memberof CheckIssue
      */
-    id?: string;
+    id: string;
     /**
      * Identifier of the check that reported this issue. One of: `translation_content_length`, `translation_placeholder_usage`, `translation_glossary_usage`.
      * @type {string}
@@ -91,7 +91,7 @@ export function CheckIssueFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'checkName': !exists(json, 'check_name') ? undefined : json['check_name'],
         'state': !exists(json, 'state') ? undefined : json['state'],
         'description': !exists(json, 'description') ? undefined : json['description'],

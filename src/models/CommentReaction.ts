@@ -34,7 +34,7 @@ export interface CommentReaction {
      * @type {string}
      * @memberof CommentReaction
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -77,7 +77,7 @@ export function CommentReactionFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'emoji': !exists(json, 'emoji') ? undefined : json['emoji'],
         'createdAt': !exists(json, 'created_at') ? undefined : (new Date(json['created_at'])),
         'updatedAt': !exists(json, 'updated_at') ? undefined : (new Date(json['updated_at'])),

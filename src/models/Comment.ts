@@ -34,7 +34,7 @@ export interface Comment {
      * @type {string}
      * @memberof Comment
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -89,7 +89,7 @@ export function CommentFromJSONTyped(json: any, ignoreDiscriminator: boolean): C
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'message': !exists(json, 'message') ? undefined : json['message'],
         'hasReplies': !exists(json, 'has_replies') ? undefined : json['has_replies'],
         'user': !exists(json, 'user') ? undefined : UserPreviewFromJSON(json['user']),

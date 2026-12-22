@@ -30,7 +30,7 @@ export interface JobComment {
      * @type {string}
      * @memberof JobComment
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -79,7 +79,7 @@ export function JobCommentFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'message': !exists(json, 'message') ? undefined : json['message'],
         'jobId': !exists(json, 'job_id') ? undefined : json['job_id'],
         'user': !exists(json, 'user') ? undefined : UserPreviewFromJSON(json['user']),

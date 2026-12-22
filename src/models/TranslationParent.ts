@@ -23,7 +23,7 @@ export interface TranslationParent {
      * @type {string}
      * @memberof TranslationParent
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -42,7 +42,7 @@ export function TranslationParentFromJSONTyped(json: any, ignoreDiscriminator: b
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'content': !exists(json, 'content') ? undefined : json['content'],
     };
 }

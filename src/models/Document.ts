@@ -23,7 +23,7 @@ export interface Document {
      * @type {string}
      * @memberof Document
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -54,7 +54,7 @@ export function DocumentFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'createdAt': !exists(json, 'created_at') ? undefined : (new Date(json['created_at'])),
         'updatedAt': !exists(json, 'updated_at') ? undefined : (new Date(json['updated_at'])),

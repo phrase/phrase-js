@@ -34,7 +34,7 @@ export interface Job {
      * @type {string}
      * @memberof Job
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -119,7 +119,7 @@ export function JobFromJSONTyped(json: any, ignoreDiscriminator: boolean): Job {
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'briefing': !exists(json, 'briefing') ? undefined : json['briefing'],
         'dueDate': !exists(json, 'due_date') ? undefined : (json['due_date'] === null ? null : new Date(json['due_date'])),

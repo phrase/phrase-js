@@ -23,7 +23,7 @@ export interface TranslationKeyLinkedKeyParent {
      * @type {string}
      * @memberof TranslationKeyLinkedKeyParent
      */
-    id?: string;
+    id: string;
     /**
      * The parent key\'s name.
      * @type {string}
@@ -42,7 +42,7 @@ export function TranslationKeyLinkedKeyParentFromJSONTyped(json: any, ignoreDisc
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
     };
 }

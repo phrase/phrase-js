@@ -34,7 +34,7 @@ export interface LocaleDownload {
      * @type {string}
      * @memberof LocaleDownload
      */
-    id?: string;
+    id: string;
     /**
      * The status of the download request. Possible values are `processing`, `completed`, and `error`. 
      * @type {string}
@@ -83,7 +83,7 @@ export function LocaleDownloadFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'status': !exists(json, 'status') ? undefined : json['status'],
         'result': !exists(json, 'result') ? undefined : LocaleDownloadResultFromJSON(json['result']),
         'params': !exists(json, 'params') ? undefined : LocaleDownloadParamsFromJSON(json['params']),

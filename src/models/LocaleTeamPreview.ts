@@ -23,7 +23,7 @@ export interface LocaleTeamPreview {
      * @type {string}
      * @memberof LocaleTeamPreview
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -48,7 +48,7 @@ export function LocaleTeamPreviewFromJSONTyped(json: any, ignoreDiscriminator: b
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'role': !exists(json, 'role') ? undefined : json['role'],
     };

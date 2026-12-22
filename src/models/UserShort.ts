@@ -23,7 +23,7 @@ export interface UserShort {
      * @type {string}
      * @memberof UserShort
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -54,7 +54,7 @@ export function UserShortFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'username': !exists(json, 'username') ? undefined : json['username'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'gravatarUid': !exists(json, 'gravatar_uid') ? undefined : json['gravatar_uid'],

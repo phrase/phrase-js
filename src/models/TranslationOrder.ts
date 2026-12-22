@@ -34,7 +34,7 @@ export interface TranslationOrder {
      * @type {string}
      * @memberof TranslationOrder
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -149,7 +149,7 @@ export function TranslationOrderFromJSONTyped(json: any, ignoreDiscriminator: bo
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'lsp': !exists(json, 'lsp') ? undefined : json['lsp'],
         'amountInCents': !exists(json, 'amount_in_cents') ? undefined : json['amount_in_cents'],

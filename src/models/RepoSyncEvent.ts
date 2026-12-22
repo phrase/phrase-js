@@ -30,7 +30,7 @@ export interface RepoSyncEvent {
      * @type {string}
      * @memberof RepoSyncEvent
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -91,7 +91,7 @@ export function RepoSyncEventFromJSONTyped(json: any, ignoreDiscriminator: boole
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'type': !exists(json, 'type') ? undefined : json['type'],
         'createdAt': !exists(json, 'created_at') ? undefined : (new Date(json['created_at'])),
         'status': !exists(json, 'status') ? undefined : json['status'],

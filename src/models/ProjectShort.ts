@@ -23,7 +23,7 @@ export interface ProjectShort {
      * @type {string}
      * @memberof ProjectShort
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -60,7 +60,7 @@ export function ProjectShortFromJSONTyped(json: any, ignoreDiscriminator: boolea
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'mainFormat': !exists(json, 'main_format') ? undefined : json['main_format'],
         'createdAt': !exists(json, 'created_at') ? undefined : (new Date(json['created_at'])),

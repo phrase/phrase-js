@@ -30,7 +30,7 @@ export interface ReleasePreview {
      * @type {string}
      * @memberof ReleasePreview
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {number}
@@ -109,7 +109,7 @@ export function ReleasePreviewFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'version': !exists(json, 'version') ? undefined : json['version'],
         'appMinVersion': !exists(json, 'app_min_version') ? undefined : json['app_min_version'],
         'appMaxVersion': !exists(json, 'app_max_version') ? undefined : json['app_max_version'],

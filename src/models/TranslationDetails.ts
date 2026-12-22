@@ -42,7 +42,7 @@ export interface TranslationDetails {
      * @type {string}
      * @memberof TranslationDetails
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -133,7 +133,7 @@ export function TranslationDetailsFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'content': !exists(json, 'content') ? undefined : json['content'],
         'unverified': !exists(json, 'unverified') ? undefined : json['unverified'],
         'excluded': !exists(json, 'excluded') ? undefined : json['excluded'],

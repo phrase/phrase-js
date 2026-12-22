@@ -42,7 +42,7 @@ export interface JobTemplateLocales {
      * @type {string}
      * @memberof JobTemplateLocales
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {JobTemplatePreview}
@@ -79,7 +79,7 @@ export function JobTemplateLocalesFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'jobTemplate': !exists(json, 'job_template') ? undefined : JobTemplatePreviewFromJSON(json['job_template']),
         'locale': !exists(json, 'locale') ? undefined : LocalePreviewGlobalFromJSON(json['locale']),
         'users': !exists(json, 'users') ? undefined : ((json['users'] as Array<any>).map(LocaleUserPreviewFromJSON)),

@@ -23,7 +23,7 @@ export interface CurrentUser {
      * @type {string}
      * @memberof CurrentUser
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -78,7 +78,7 @@ export function CurrentUserFromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'username': !exists(json, 'username') ? undefined : json['username'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'email': !exists(json, 'email') ? undefined : json['email'],

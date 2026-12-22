@@ -50,7 +50,7 @@ export interface JobDetails {
      * @type {string}
      * @memberof JobDetails
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -189,7 +189,7 @@ export function JobDetailsFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'briefing': !exists(json, 'briefing') ? undefined : json['briefing'],
         'dueDate': !exists(json, 'due_date') ? undefined : (json['due_date'] === null ? null : new Date(json['due_date'])),

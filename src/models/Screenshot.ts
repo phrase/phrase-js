@@ -23,7 +23,7 @@ export interface Screenshot {
      * @type {string}
      * @memberof Screenshot
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -72,7 +72,7 @@ export function ScreenshotFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'description': !exists(json, 'description') ? undefined : json['description'],
         'screenshotUrl': !exists(json, 'screenshot_url') ? undefined : json['screenshot_url'],

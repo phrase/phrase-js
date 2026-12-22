@@ -23,7 +23,7 @@ export interface Webhook {
      * @type {string}
      * @memberof Webhook
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -78,7 +78,7 @@ export function WebhookFromJSONTyped(json: any, ignoreDiscriminator: boolean): W
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'callbackUrl': !exists(json, 'callback_url') ? undefined : json['callback_url'],
         'description': !exists(json, 'description') ? undefined : json['description'],
         'events': !exists(json, 'events') ? undefined : json['events'],

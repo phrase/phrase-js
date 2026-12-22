@@ -34,7 +34,7 @@ export interface TranslationKeyDetails {
      * @type {string}
      * @memberof TranslationKeyDetails
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -167,7 +167,7 @@ export function TranslationKeyDetailsFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'description': !exists(json, 'description') ? undefined : json['description'],
         'nameHash': !exists(json, 'name_hash') ? undefined : json['name_hash'],

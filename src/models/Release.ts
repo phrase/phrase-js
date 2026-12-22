@@ -34,7 +34,7 @@ export interface Release {
      * @type {string}
      * @memberof Release
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {number}
@@ -119,7 +119,7 @@ export function ReleaseFromJSONTyped(json: any, ignoreDiscriminator: boolean): R
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'version': !exists(json, 'version') ? undefined : json['version'],
         'appMinVersion': !exists(json, 'app_min_version') ? undefined : json['app_min_version'],
         'appMaxVersion': !exists(json, 'app_max_version') ? undefined : json['app_max_version'],

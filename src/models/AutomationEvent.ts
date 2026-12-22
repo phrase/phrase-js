@@ -30,7 +30,7 @@ export interface AutomationEvent {
      * @type {string}
      * @memberof AutomationEvent
      */
-    id?: string;
+    id: string;
     /**
      * Identifier of the automation that produced this event.
      * @type {string}
@@ -97,7 +97,7 @@ export function AutomationEventFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'automationId': !exists(json, 'automation_id') ? undefined : json['automation_id'],
         'state': !exists(json, 'state') ? undefined : json['state'],
         'triggeredBy': !exists(json, 'triggered_by') ? undefined : json['triggered_by'],

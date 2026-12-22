@@ -23,7 +23,7 @@ export interface AuthorizationWithToken {
      * @type {string}
      * @memberof AuthorizationWithToken
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -84,7 +84,7 @@ export function AuthorizationWithTokenFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'note': !exists(json, 'note') ? undefined : json['note'],
         'tokenLastEight': !exists(json, 'token_last_eight') ? undefined : json['token_last_eight'],
         'hashedToken': !exists(json, 'hashed_token') ? undefined : json['hashed_token'],

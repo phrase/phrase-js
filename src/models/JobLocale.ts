@@ -46,7 +46,7 @@ export interface JobLocale {
      * @type {string}
      * @memberof JobLocale
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {JobPreview}
@@ -107,7 +107,7 @@ export function JobLocaleFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'job': !exists(json, 'job') ? undefined : JobPreviewFromJSON(json['job']),
         'locale': !exists(json, 'locale') ? undefined : LocalePreviewFromJSON(json['locale']),
         'users': !exists(json, 'users') ? undefined : ((json['users'] as Array<any>).map(LocaleUserPreviewFromJSON)),

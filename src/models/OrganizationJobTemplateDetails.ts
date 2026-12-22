@@ -34,7 +34,7 @@ export interface OrganizationJobTemplateDetails {
      * @type {string}
      * @memberof OrganizationJobTemplateDetails
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -107,7 +107,7 @@ export function OrganizationJobTemplateDetailsFromJSONTyped(json: any, ignoreDis
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'briefing': !exists(json, 'briefing') ? undefined : json['briefing'],
         'autotranslateEnabled': !exists(json, 'autotranslate_enabled') ? undefined : json['autotranslate_enabled'],

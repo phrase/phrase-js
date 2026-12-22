@@ -30,7 +30,7 @@ export interface Locale {
      * @type {string}
      * @memberof Locale
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -133,7 +133,7 @@ export function LocaleFromJSONTyped(json: any, ignoreDiscriminator: boolean): Lo
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'code': !exists(json, 'code') ? undefined : json['code'],
         '_default': !exists(json, 'default') ? undefined : json['default'],

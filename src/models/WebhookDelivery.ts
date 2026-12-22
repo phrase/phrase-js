@@ -23,7 +23,7 @@ export interface WebhookDelivery {
      * @type {string}
      * @memberof WebhookDelivery
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -72,7 +72,7 @@ export function WebhookDeliveryFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'webhookId': !exists(json, 'webhook_id') ? undefined : json['webhook_id'],
         'responseStatusCode': !exists(json, 'response_status_code') ? undefined : json['response_status_code'],
         'deliveredAt': !exists(json, 'delivered_at') ? undefined : (new Date(json['delivered_at'])),

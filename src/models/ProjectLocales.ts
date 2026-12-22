@@ -30,7 +30,7 @@ export interface ProjectLocales {
      * @type {string}
      * @memberof ProjectLocales
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -79,7 +79,7 @@ export function ProjectLocalesFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'projectRole': !exists(json, 'project_role') ? undefined : json['project_role'],
         'mainFormat': !exists(json, 'main_format') ? undefined : json['main_format'],

@@ -34,7 +34,7 @@ export interface Upload {
      * @type {string}
      * @memberof Upload
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -113,7 +113,7 @@ export function UploadFromJSONTyped(json: any, ignoreDiscriminator: boolean): Up
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'filename': !exists(json, 'filename') ? undefined : json['filename'],
         'format': !exists(json, 'format') ? undefined : json['format'],
         'state': !exists(json, 'state') ? undefined : json['state'],

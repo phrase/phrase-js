@@ -38,7 +38,7 @@ export interface DistributionDetails {
      * @type {string}
      * @memberof DistributionDetails
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -105,7 +105,7 @@ export function DistributionDetailsFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'project': !exists(json, 'project') ? undefined : ProjectShortFromJSON(json['project']),
         'platforms': !exists(json, 'platforms') ? undefined : json['platforms'],

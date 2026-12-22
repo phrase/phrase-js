@@ -38,7 +38,7 @@ export interface CustomMetadataProperty {
      * @type {string}
      * @memberof CustomMetadataProperty
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -99,7 +99,7 @@ export function CustomMetadataPropertyFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'description': !exists(json, 'description') ? undefined : json['description'],
         'dataType': !exists(json, 'data_type') ? undefined : CustomMetadataDataTypeFromJSON(json['data_type']),

@@ -23,7 +23,7 @@ export interface PreTranslation {
      * @type {string}
      * @memberof PreTranslation
      */
-    id?: string;
+    id: string;
     /**
      * Current execution state of the pre-translation job. Jobs start as `pending` while queued, transition to `running` while executing, and settle to `success` or `error`. 
      * @type {string}
@@ -72,7 +72,7 @@ export function PreTranslationFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'status': !exists(json, 'status') ? undefined : json['status'],
         'translatableType': !exists(json, 'translatable_type') ? undefined : json['translatable_type'],
         'translatableId': !exists(json, 'translatable_id') ? undefined : json['translatable_id'],

@@ -30,7 +30,7 @@ export interface TranslationKey {
      * @type {string}
      * @memberof TranslationKey
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -109,7 +109,7 @@ export function TranslationKeyFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'description': !exists(json, 'description') ? undefined : json['description'],
         'nameHash': !exists(json, 'name_hash') ? undefined : json['name_hash'],

@@ -34,7 +34,7 @@ export interface Glossary {
      * @type {string}
      * @memberof Glossary
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -83,7 +83,7 @@ export function GlossaryFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'name': !exists(json, 'name') ? undefined : json['name'],
         'termsCount': !exists(json, 'terms_count') ? undefined : json['terms_count'],
         'projects': !exists(json, 'projects') ? undefined : ((json['projects'] as Array<any>).map(ProjectShortFromJSON)),

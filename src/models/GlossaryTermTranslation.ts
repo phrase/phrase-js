@@ -23,7 +23,7 @@ export interface GlossaryTermTranslation {
      * @type {string}
      * @memberof GlossaryTermTranslation
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -60,7 +60,7 @@ export function GlossaryTermTranslationFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'localeCode': !exists(json, 'locale_code') ? undefined : json['locale_code'],
         'content': !exists(json, 'content') ? undefined : json['content'],
         'createdAt': !exists(json, 'created_at') ? undefined : (new Date(json['created_at'])),

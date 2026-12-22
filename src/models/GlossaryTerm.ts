@@ -34,7 +34,7 @@ export interface GlossaryTerm {
      * @type {string}
      * @memberof GlossaryTerm
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -95,7 +95,7 @@ export function GlossaryTermFromJSONTyped(json: any, ignoreDiscriminator: boolea
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'term': !exists(json, 'term') ? undefined : json['term'],
         'description': !exists(json, 'description') ? undefined : json['description'],
         'translatable': !exists(json, 'translatable') ? undefined : json['translatable'],

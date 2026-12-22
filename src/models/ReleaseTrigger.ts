@@ -30,7 +30,7 @@ export interface ReleaseTrigger {
      * @type {string}
      * @memberof ReleaseTrigger
      */
-    id?: string;
+    id: string;
     /**
      * 
      * @type {string}
@@ -103,7 +103,7 @@ export function ReleaseTriggerFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
-        'id': !exists(json, 'id') ? undefined : json['id'],
+        'id': json['id'],
         'branch': !exists(json, 'branch') ? undefined : json['branch'],
         'cronSchedule': !exists(json, 'cron_schedule') ? undefined : json['cron_schedule'],
         'timeZone': !exists(json, 'time_zone') ? undefined : json['time_zone'],
